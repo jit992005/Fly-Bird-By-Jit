@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- 🌟 Game Background -->
+    <div class="background"></div>
+
+    <!-- ==========================================
+         SCREEN 1: THE GAME START MENU
+         ========================================== -->
+    <div id="start-screen" class="menu-overlay active">
+        <div class="menu-box">
+            <h1>FLAPPY BIRD</h1>
+            <button id="start-btn" class="menu-btn">START GAME</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 2: THE 5 LEVELS PAGE
+         ========================================== -->
+    <div id="level-screen" class="menu-overlay hidden">
+        <div class="menu-box">
+            <h2>Select a Level</h2>
+            <div class="level-grid">
+                <button class="level-btn" data-level="1">Level 1</button>
+                <button class="level-btn" data-level="2">Level 2</button>
+                <button class="level-btn" data-level="3">Level 3</button>
+                <button class="level-btn" data-level="4">Level 4</button>
+                <button class="level-btn" data-level="5">Level 5</button>
+                <button class="level-btn" data-level="6">Level 6</button>
+            </div>
+            <button id="back-to-menu-btn" class="sub-btn">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 4: YOU WIN OVERLAY
+         ========================================== -->
+    <div id="win-screen" class="menu-overlay hidden">
+        <div class="menu-box win-box">
+            <h1 class="win-title">YOU WIN!</h1>
+            <p>Fantastic Performance!</p>
+            
+            <!-- 5 Star Rating System -->
+            <div class="star-rating">
+                <span class="star" data-value="1">&#9733;</span>
+                <span class="star" data-value="2">&#9733;</span>
+                <span class="star" data-value="3">&#9733;</span>
+                <span class="star" data-value="4">&#9733;</span>
+                <span class="star" data-value="5">&#9733;</span>
+            </div>
+            
+            <button id="next-level-btn" class="menu-btn">NEXT LEVEL</button>
+            <br>
+            <button id="win-quit-btn" class="sub-btn">Exit to Levels</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 3: THE GAMEPLAY ELEMENTS
+         ========================================== -->
+    <div id="game-screen" class="hidden">
+        <img src="Bird-2.png" class="bird" id="bird-1">
+
+        <div class="message">
+            Enter or Tap To Start Game 
+            <p><span style="color: rgb(218, 26, 26);">&uarr;</span> ArrowUp or Tap to Jump</p>
+        </div>
+
+        <div class="score">
+            <span class="score_title"></span> 
+            <span class="score_val"></span>
+        </div>
+        
+        <button id="quit-to-levels-btn" class="sub-btn game-quit-btn">Quit</button>
+    </div>
+
+    <!-- 🎵 Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="bg-music.mp3" type="audio/mpeg">
+    </audio>
+
+</body>
+</html>
