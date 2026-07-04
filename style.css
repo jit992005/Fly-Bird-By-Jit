@@ -1,0 +1,246 @@
+/* ==========================================================================
+   1. YOUR ORIGINAL STYLES WITH MOBILE CORRECTIONS
+   ========================================================================== */
+   *{
+    margin:0%;
+    padding: 0%;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.background{
+    height: 100vh;
+    width: 100vw;
+    background: url('background-img.png') no-repeat center center fixed;
+    -webkit-background-size:cover;
+    -moz-background-size:cover;
+    -o-background-size:cover;
+    background-size: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+.bird{
+    height: 70px; /* Reduced from 100px for balanced screen real-estate */
+    width: 90px;  /* Reduced from 130px */
+    position: fixed;
+    top: 40vh;
+    left: 20vw;   /* Pushed slightly left to give room for pipes on narrow width */
+    z-index: 100;
+}
+.pipe_sprite {
+    position: fixed;
+    top: 40vh;
+    left: 100vw;
+    height: 70vh;
+    width: 50px; /* Locked to absolute pixels instead of layout viewports */
+    background:radial-gradient(lightgreen 50%, green);
+    border: 4px solid black;
+    z-index: 2;
+}
+.message {
+    position: absolute;
+    z-index: 10;
+    color: black;
+    top: 50%; 
+    left: 50%;
+    font-size: 2.2rem; 
+    transform: translate(-50%, -50%);
+    text-align: center;
+    
+    /* ✨ THE FIX: Compact size on PC, full responsiveness on mobile */
+    width: 90%;          /* Allows it to be flexible on smaller screens */
+    max-width: 480px;    /* Prevents it from stretching wide like in the screenshot */
+    line-height: 1.4;    /* Gives the text comfortable breathing room */
+}
+
+.messageStyle {
+    background: white;
+    padding: 25px 35px;  /* Extra padding on sides for a premium look */
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 25px; /* Smoother, deeper drop shadow */
+    border-radius: 16px; /* Slightly smoother corners */
+    border: 4px solid black; /* Matches the clean retro aesthetic of your pipes */
+}
+.score {
+    position: fixed;
+    z-index: 10;
+    height: auto;
+    font-size: 2.5rem; /* Rebalanced scaling rule across devices */
+    font-weight: bold;
+    color: white;
+    -webkit-text-stroke-width: 1.5px;
+    -webkit-text-stroke-color: black;
+    top: 15px;
+    left: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.score_val {
+    color: gold;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   2. NEW MENU & LEVEL LAYER STYLES 
+   ========================================================================== */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200; 
+}
+
+.hidden {
+    display: none !important;
+}
+
+.menu-box {
+    background: white;
+    padding: 30px;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 10px 30px;
+    border-radius: 20px;
+    border: 5px solid black;
+    text-align: center;
+    max-width: 400px;
+    width: 85%;
+}
+
+.menu-box h1 {
+    font-size: 2.5rem;
+    color: gold;
+    -webkit-text-stroke-width: 1.5px;
+    -webkit-text-stroke-color: black;
+    margin-bottom: 20px;
+}
+
+.menu-box h2 {
+    font-size: 1.8rem;
+    color: black;
+    margin-bottom: 15px;
+}
+
+.menu-btn, .level-btn {
+    background: radial-gradient(lightgreen 50%, green);
+    color:black;
+    border: 3px solid black;
+    padding: 10px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 black;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.menu-btn:active, .level-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0px 0 black;
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Swapped to 2 columns for narrow mobile touch comfort */
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.level-btn {
+    padding: 12px 5px;
+    font-size: 1rem;
+    color: #ff5722;
+}
+
+.sub-btn {
+    background: #da1a1a;
+    color: white;
+    border: 3px solid black;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 3px 0 black;
+}
+
+.sub-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0px 0 black;
+}
+
+.game-quit-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 150;
+}
+
+/* ==========================================================================
+   4. WIN MENU & RATING SYSTEM
+   ========================================================================== */
+.win-box {
+    border-color: #ffc107;
+}
+.win-title {
+    color: #ffc107 !important;
+    animation: bounce 0.5s infinite alternate;
+}
+.star-rating {
+    font-size: 3rem;
+    margin: 15px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.star {
+    color: #ccc;
+    transition: color 0.3s, transform 0.2s, text-shadow 0.3s;
+}
+
+/* 🌟 The Interactive Hover Effect */
+.star:hover, 
+.star.hovered {
+    color: #ff9800 !important; /* Deep Orange/Gold on hover */
+    transform: scale(1.25);
+}
+
+/* 🔥 The Automatic Performance Glow Class */
+.star.glow {
+    color: #ffc107; /* Bright Yellow Gold */
+    transform: scale(1.1);
+    text-shadow: 0 0 15px #ffc107, 0 0 30px #ffa000;
+    animation: starPulse 1.5s infinite alternate;
+}
+
+/* Glowing animation for performance milestones */
+@keyframes starPulse {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 10px #ffc107, 0 0 20px #ffa000;
+    }
+    100% {
+        transform: scale(1.15);
+        text-shadow: 0 0 20px #ffea00, 0 0 40px #ff8f00, 0 0 60px #ff5722;
+    }
+}
+
+/* ==========================================================================
+   3. EXTRA MEDIA LAYER RESPONSIVENESS
+   ========================================================================== */
+@media only screen and (max-width: 480px) {
+    .message {
+        font-size: 1.5rem; /* Dynamically shrinks box font scale on super small phones */
+    }
+    .score {
+        font-size: 1.8rem;
+    }
+    .bird {
+        width: 70px;
+        height: 55px;
+    }
+}
